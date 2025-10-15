@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "remarks",
+  "info": {
+    "singularName": "remark",
+    "pluralName": "remarks",
+    "displayName": "Remark"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "lead": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lead.lead",
+      "inversedBy": "remarks"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "message": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

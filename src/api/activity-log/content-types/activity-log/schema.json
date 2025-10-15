@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "activity_logs",
+  "info": {
+    "singularName": "activity-log",
+    "pluralName": "activity-logs",
+    "displayName": "Activity Log"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "lead": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lead.lead",
+      "inversedBy": "activity_logs"
+    },
+    "action": {
+      "type": "enumeration",
+      "enum": [
+        "Created",
+        "Assigned",
+        "Status Changed",
+        "Follow-Up Added",
+        "Remark Added"
+      ],
+      "required": true
+    },
+    "performed_by": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "old_value": {
+      "type": "json"
+    },
+    "new_value": {
+      "type": "json"
+    }
+  }
+}

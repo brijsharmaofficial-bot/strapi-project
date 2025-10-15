@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Lead",
+    "description": "Leads for CRM"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "phone": {
+      "type": "string",
+      "unique": true
+    },
+    "lead_status": {
+      "type": "enumeration",
+      "default": "New",
+      "enum": [
+        "New",
+        "Hot",
+        "Warm",
+        "Cold",
+        "Visit Done"
+      ]
+    },
+    "source": {
+      "type": "enumeration",
+      "default": "Web",
+      "enum": [
+        "Web",
+        "Referral",
+        "Call",
+        "Other"
+      ]
+    },
+    "assignedTo": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "leads"
+    },
+    "remarks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::remark.remark",
+      "mappedBy": "lead"
+    },
+    "follow_ups": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::follow-up.follow-up",
+      "mappedBy": "lead"
+    },
+    "activity_logs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::activity-log.activity-log",
+      "mappedBy": "lead"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "string"
+    },
+    "date": {
+      "type": "datetime"
+    },
+    "city": {
+      "type": "string"
+    }
+  }
+}

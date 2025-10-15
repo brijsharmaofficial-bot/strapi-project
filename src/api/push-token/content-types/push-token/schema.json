@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "push_tokens",
+  "info": {
+    "singularName": "push-token",
+    "pluralName": "push-tokens",
+    "displayName": "Push Token"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "userId": {
+      "type": "integer",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "required": true
+    },
+    "platform": {
+      "type": "string"
+    }
+  }
+}
